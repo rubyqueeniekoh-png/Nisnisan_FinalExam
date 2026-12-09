@@ -117,13 +117,31 @@ function notify(message) {
   }, 2400);
 }
 
-document.getElementById('copyEmail').addEventListener('click', async () => {
-  const email = 'rubyqueeniekoh@gmail.com';
+const email = 'rubyqueeniekoh@gmail.com';
+const copyEmailButton = document.getElementById('copyEmail');
+const copyStatus = document.getElementById('copyStatus');
 
-  try {
-    await navigator.clipboard.writeText(email);
-    notify('Email address copied! ♡');
-  } catch {
-    notify('Unable to copy email. Please copy it manually.');
-  }
-});
+if (copyStatus) {
+  copyStatus.textContent = email;
+}
+
+if (copyEmailButton) {
+  copyEmailButton.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+
+      if (copyStatus) {
+        copyStatus.textContent = 'Email copied successfully! ♡';
+      }
+
+      notify('Email address copied! ♡');
+
+    } catch (error) {
+      if (copyStatus) {
+        copyStatus.textContent = email;
+      }
+
+      notify('Unable to copy email. Please copy it manually.');
+    }
+  });
+}
